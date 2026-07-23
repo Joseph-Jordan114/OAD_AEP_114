@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | OAD-AEP Yaoundé</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f1a3a 0%, #1a3a7a 50%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #0f1a3a, #1a3a7a);
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .login-left .logo {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .login-left h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+        .login-left h1 span { color: #93c5fd; }
+        .login-left p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; max-width: 320px; }
+
+        .login-left .features { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .login-left .features .feature { display: flex; align-items: center; gap: 10px; color: #cbd5e1; font-size: 0.8rem; }
+        .login-left .features .feature .icon { font-size: 1.1rem; }
+
+        .login-right {
+            flex: 1.2;
+            padding: 45px 35px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right .header-form { margin-bottom: 22px; }
+        .login-right .header-form h2 { font-size: 1.4rem; color: #0f172a; font-weight: 800; }
+        .login-right .header-form p { color: #64748b; font-size: 0.85rem; margin-top: 3px; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+        .form-group label .required { color: #ef4444; }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #1a3a7a;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 58, 122, 0.08);
+        }
+
+        .form-group select { cursor: pointer; appearance: none; }
+        .form-group .input-hint { font-size: 0.65rem; color: #94a3b8; margin-top: 3px; }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1a3a7a, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 6px;
+        }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26, 58, 122, 0.35); }
+
+        .login-footer { text-align: center; margin-top: 16px; font-size: 0.7rem; color: #94a3b8; }
+        .login-footer a { color: #1a3a7a; text-decoration: none; font-weight: 600; }
+        .login-footer a:hover { text-decoration: underline; }
+
+        /* ====== FLASH MESSAGES ====== */
+        .flash-messages { margin-bottom: 15px; }
+        .flash-message {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .flash-message.success { background: #d1fae5; color: #065f46; border-left: 4px solid #059669; }
+        .flash-message.danger { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+        .flash-message.warning { background: #fef3c7; color: #92400e; border-left: 4px solid #f59e0b; }
+        .flash-message.info { background: #dbeafe; color: #1e40af; border-left: 4px solid #3b82f6; }
+
+        /* ====== RÔLES AVEC PETITS POINTS ====== */
+        .role-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px 5px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .role-badge:hover { transform: scale(1.05); }
+
+        .role-badge.admin { background: #dbeafe; color: #1a3a7a; border-color: #1a3a7a; }
+        .role-badge.ingenieur { background: #d1fae5; color: #065f46; border-color: #059669; }
+        .role-badge.decideur { background: #ede9fe; color: #5b21b6; border-color: #7c3aed; }
+        .role-badge.invite { background: #f1f5f9; color: #475569; border-color: #94a3b8; }
+
+        .role-badge .info-dot {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 2px;
+        }
+        .role-badge.admin .info-dot { background: #1a3a7a; }
+        .role-badge.ingenieur .info-dot { background: #059669; }
+        .role-badge.decideur .info-dot { background: #7c3aed; }
+        .role-badge.invite .info-dot { background: #64748b; }
+        .role-badge .info-dot:hover { transform: scale(1.2); }
+
+        /* ====== POPUPS DES RÔLES ====== */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .popup-overlay.active { display: flex; }
+
+        .popup-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popup-content .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+            background: none;
+            border: none;
+        }
+        .popup-content .close-btn:hover { color: #0f172a; }
+
+        .popup-content h3 {
+            color: #1a3a7a;
+            border-bottom: 2px solid #1a3a7a;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .popup-content .role-icon { font-size: 2rem; }
+
+        .popup-content .role-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #1e293b;
+        }
+        .popup-content .role-desc strong { color: #1a3a7a; }
+
+        .popup-content .role-permissions {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #1a3a7a;
+        }
+        .popup-content .role-permissions ul { list-style: none; padding: 0; }
+        .popup-content .role-permissions li { padding: 4px 0; font-size: 0.85rem; color: #334155; }
+        .popup-content .role-permissions li::before { content: "✅ "; }
+
+        .popup-content .compte-info {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #475569;
+            border-left: 3px solid #1a3a7a;
+        }
+        .popup-content .compte-info strong { color: #1a3a7a; }
+
+        @media (max-width: 768px) {
+            .login-container { flex-direction: column; max-width: 500px; }
+            .login-left { padding: 25px 20px; text-align: center; }
+            .login-left p { max-width: 100%; }
+            .login-left .features { display: none; }
+            .login-right { padding: 25px 20px; }
+            .login-left .logo { margin: 0 auto 10px; }
+            .role-badges { gap: 8px; }
+            .role-badge { font-size: 0.6rem; padding: 4px 10px 4px 12px; }
+            .role-badge .info-dot { width: 16px; height: 16px; font-size: 9px; line-height: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .login-right { padding: 18px 15px; }
+            .login-left { padding: 18px 15px; }
+            .login-left h1 { font-size: 1.2rem; }
+            .login-right .header-form h2 { font-size: 1.1rem; }
+            .login-left .logo { font-size: 1.8rem; }
+            .role-badges { gap: 6px; }
+            .role-badge { font-size: 0.55rem; padding: 3px 8px 3px 10px; }
+            .role-badge .info-dot { width: 14px; height: 14px; font-size: 8px; line-height: 14px; }
+            .popup-content { padding: 20px; }
+            .popup-content h3 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+
+        <!-- ====== PARTIE GAUCHE ====== -->
+        <div class="login-left">
+            <div class="logo">ENSPY</div>
+            <h1>OAD–AEP <span>YAOUNDÉ</span></h1>
+            <p>Outil d'aide à la décision multicritère pour le choix du mode d'alimentation en eau potable</p>
+            <div class="features">
+                <div class="feature"><span class="icon">📊</span> Méthode AHP</div>
+                <div class="feature"><span class="icon">💧</span> 3 solutions comparées</div>
+                <div class="feature"><span class="icon">🗺️</span> Cartographie de Yaoundé</div>
+            </div>
+        </div>
+
+        <!-- ====== PARTIE DROITE ====== -->
+        <div class="login-right">
+            <div class="header-form">
+                <h2>🔐 Connexion</h2>
+                <p>Connectez-vous pour accéder à l'application</p>
+            </div>
+
+            <!-- FLASH MESSAGES -->
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <!-- FORMULAIRE DE CONNEXION -->
+            <form method="POST" action="/connexion">
+                <div class="form-group">
+                    <label for="identifiant">📧 Email ou 📱 Téléphone <span class="required">*</span></label>
+                    <input type="text" id="identifiant" name="identifiant" placeholder="exemple@email.com ou 690660194" required>
+                    <div class="input-hint">📌 Utilisez votre email ou numéro de téléphone</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔑 Mot de passe <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">👤 Sélectionnez votre rôle <span class="required">*</span></label>
+                    <select id="role" name="role" required>
+                        <option value="">-- Choisissez votre rôle --</option>
+                        <option value="Administrateur">👑 Administrateur</option>
+                        <option value="Ingénieur">👷 Ingénieur / Expert</option>
+                        <option value="Décideur">🏛️ Décideur</option>
+                        <option value="Invité">👤 Invité</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-login">🚀 SE CONNECTER</button>
+            </form>
+
+            <!-- RÔLES AVEC PETITS POINTS (SANS MOTS DE PASSE DE TEST) -->
+            <div class="login-footer">
+                <div style="font-size:0.75rem; color:#64748b; margin-top:10px;">
+                    <strong>👥 Rôles disponibles :</strong>
+                </div>
+                <div class="role-badges">
+                    <span class="role-badge admin" onclick="openPopup('admin-popup')">
+                        👑 Administrateur
+                        <span class="info-dot" title="Cliquez pour en savoir plus">●</span>
+                    </span>
+                    <span class="role-badge ingenieur" onclick="openPopup('ingenieur-popup')">
+                        👷 Ingénieur
+                        <span class="info-dot" title="Cliquez pour en savoir plus">●</span>
+                    </span>
+                    <span class="role-badge decideur" onclick="openPopup('decideur-popup')">
+                        🏛️ Décideur
+                        <span class="info-dot" title="Cliquez pour en savoir plus">●</span>
+                    </span>
+                    <span class="role-badge invite" onclick="openPopup('invite-popup')">
+                        👤 Invité
+                        <span class="info-dot" title="Cliquez pour en savoir plus">●</span>
+                    </span>
+                </div>
+
+                <p style="margin-top:10px;">
+                    <a href="/inscription">📝 Pas encore de compte ? S'inscrire</a>
+                </p>
+                <a href="/" style="display:inline-block; margin-top:5px;">⬅ Retour à l'accueil</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- POPUPS DES RÔLES (SANS MOTS DE PASSE)                         -->
+    <!-- ============================================================ -->
+
+    <!-- ADMIN -->
+    <div class="popup-overlay" id="admin-popup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('admin-popup')">✕</button>
+            <h3><span class="role-icon">👑</span> Administrateur</h3>
+            <div class="role-desc">
+                <p><strong>📌 Description :</strong> L'administrateur est le <strong>super utilisateur</strong> de l'application. Il a un accès <strong>complet et illimité</strong> à toutes les fonctionnalités.</p>
+                <div class="role-permissions">
+                    <strong>🔐 Permissions :</strong>
+                    <ul>
+                        <li>Gestion complète des utilisateurs (création, modification, suppression)</li>
+                        <li>Accès à toutes les analyses AHP</li>
+                        <li>Configuration de l'application</li>
+                        <li>Génération de rapports PDF</li>
+                        <li>Cartographie complète</li>
+                        <li>Paramètres de l'outil</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INGÉNIEUR -->
+    <div class="popup-overlay" id="ingenieur-popup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('ingenieur-popup')">✕</button>
+            <h3><span class="role-icon">👷</span> Ingénieur / Expert</h3>
+            <div class="role-desc">
+                <p><strong>📌 Description :</strong> L'ingénieur est un <strong>expert technique</strong> chargé de la saisie des données, des calculs et de l'analyse des résultats.</p>
+                <div class="role-permissions">
+                    <strong>🔐 Permissions :</strong>
+                    <ul>
+                        <li>Saisie des données techniques</li>
+                        <li>Calculs AHP</li>
+                        <li>Création et modification d'analyses</li>
+                        <li>Visualisation des infrastructures</li>
+                        <li>Génération de rapports</li>
+                        <li>Cartographie</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DÉCIDEUR -->
+    <div class="popup-overlay" id="decideur-popup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('decideur-popup')">✕</button>
+            <h3><span class="role-icon">🏛️</span> Décideur</h3>
+            <div class="role-desc">
+                <p><strong>📌 Description :</strong> Le décideur est un <strong>responsable</strong> qui consulte les résultats et prend des décisions stratégiques.</p>
+                <div class="role-permissions">
+                    <strong>🔐 Permissions :</strong>
+                    <ul>
+                        <li>Consultation des résultats AHP</li>
+                        <li>Visualisation des recommandations</li>
+                        <li>Tableau de bord</li>
+                        <li>Comparaison des solutions</li>
+                        <li>Rapports (lecture seule)</li>
+                        <li>Cartographie</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVITÉ -->
+    <div class="popup-overlay" id="invite-popup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('invite-popup')">✕</button>
+            <h3><span class="role-icon">👤</span> Invité</h3>
+            <div class="role-desc">
+                <p><strong>📌 Description :</strong> L'invité a un accès <strong>limité</strong> en lecture seule à l'application.</p>
+                <div class="role-permissions">
+                    <strong>🔐 Permissions :</strong>
+                    <ul>
+                        <li>Consultation des résultats</li>
+                        <li>Cartographie (lecture seule)</li>
+                        <li>Visualisation des infrastructures</li>
+                        <li>Pas de modification possible</li>
+                        <li>Pas de création d'analyse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT (Mode hors ligne + Popups)                         -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        // FONCTIONS POUR LES POPUPS
+        // ============================================================
+
+        function openPopup(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Fermer en cliquant à l'extérieur
+        document.querySelectorAll('.popup-overlay').forEach(function(el) {
+            el.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // ============================================================
+        // MODE HORS LIGNE - DÉTECTION DE LA CONNEXION
+        // ============================================================
+
+        function checkInternetConnection() {
+            const flashContainer = document.querySelector('.flash-messages');
+            
+            if (!navigator.onLine) {
+                // Pas de connexion internet
+                const offlineMsg = document.createElement('div');
+                offlineMsg.className = 'flash-message warning';
+                offlineMsg.textContent = '⚠️ Vous êtes hors ligne. L\'application fonctionne en mode local.';
+                flashContainer.prepend(offlineMsg);
+            } else {
+                // Connexion internet disponible
+                const onlineMsg = document.createElement('div');
+                onlineMsg.className = 'flash-message success';
+                onlineMsg.textContent = '✅ Connecté à internet. Toutes les fonctionnalités sont disponibles.';
+                flashContainer.prepend(onlineMsg);
+            }
+        }
+
+        // Exécuter au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            checkInternetConnection();
+        });
+
+        // Écouter les changements de connexion
+        window.addEventListener('online', function() {
+            const flashContainer = document.querySelector('.flash-messages');
+            const existingMessages = flashContainer.querySelectorAll('.flash-message');
+            existingMessages.forEach(function(msg) {
+                if (msg.textContent.includes('hors ligne') || msg.textContent.includes('Connecté')) {
+                    msg.remove();
+                }
+            });
+            const onlineMsg = document.createElement('div');
+            onlineMsg.className = 'flash-message success';
+            onlineMsg.textContent = '✅ Connexion internet rétablie.';
+            flashContainer.prepend(onlineMsg);
+            setTimeout(function() { onlineMsg.remove(); }, 5000);
+        });
+
+        window.addEventListener('offline', function() {
+            const flashContainer = document.querySelector('.flash-messages');
+            const existingMessages = flashContainer.querySelectorAll('.flash-message');
+            existingMessages.forEach(function(msg) {
+                if (msg.textContent.includes('hors ligne') || msg.textContent.includes('Connecté')) {
+                    msg.remove();
+                }
+            });
+            const offlineMsg = document.createElement('div');
+            offlineMsg.className = 'flash-message warning';
+            offlineMsg.textContent = '⚠️ Connexion internet perdue. Mode local activé.';
+            flashContainer.prepend(offlineMsg);
+        });
+
+        // ============================================================
+        // SÉCURISATION DU FORMULAIRE (protection XSS)
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const inputs = form.querySelectorAll('input, select');
+                    inputs.forEach(function(input) {
+                        // Nettoyer les valeurs (supprimer les balises HTML)
+                        if (input.value) {
+                            input.value = input.value.replace(/<[^>]*>/g, '');
+                        }
+                    });
+                });
+            }
+        });
+
+        console.log('✅ OAD-AEP Yaoundé - Page de connexion chargée');
+        console.log('📱 Mode hors ligne compatible');
+        console.log('🔒 Protection XSS activée');
+    </script>
+
+</body>
+</html>

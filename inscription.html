@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | OAD-AEP Yaoundé</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f1a3a 0%, #1a3a7a 50%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #0f1a3a, #1a3a7a);
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+        .login-left .logo {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .login-left h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+        .login-left h1 span { color: #93c5fd; }
+        .login-left p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; max-width: 320px; }
+        .login-left .features { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .login-left .features .feature { display: flex; align-items: center; gap: 10px; color: #cbd5e1; font-size: 0.8rem; }
+        .login-left .features .feature .icon { font-size: 1.1rem; }
+        .login-right { flex: 1.2; padding: 45px 35px; background: #ffffff; display: flex; flex-direction: column; justify-content: center; }
+        .login-right .header-form { margin-bottom: 22px; }
+        .login-right .header-form h2 { font-size: 1.4rem; color: #0f172a; font-weight: 800; }
+        .login-right .header-form p { color: #64748b; font-size: 0.85rem; margin-top: 3px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+        .form-group label .required { color: #ef4444; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: #1a3a7a; outline: none; background: white; box-shadow: 0 0 0 4px rgba(26, 58, 122, 0.08); }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1a3a7a, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 6px;
+        }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26, 58, 122, 0.35); }
+        .login-footer { text-align: center; margin-top: 16px; font-size: 0.7rem; color: #94a3b8; }
+        .login-footer a { color: #1a3a7a; text-decoration: none; font-weight: 600; }
+        .login-footer a:hover { text-decoration: underline; }
+        .flash-messages { margin-bottom: 15px; }
+        .flash-message { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; }
+        .flash-message.success { background: #d1fae5; color: #065f46; border-left: 4px solid #059669; }
+        .flash-message.danger { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+        .flash-message.warning { background: #fef3c7; color: #92400e; border-left: 4px solid #f59e0b; }
+        .flash-message.info { background: #dbeafe; color: #1e40af; border-left: 4px solid #3b82f6; }
+        @media (max-width: 768px) {
+            .login-container { flex-direction: column; max-width: 500px; }
+            .login-left { padding: 25px 20px; text-align: center; }
+            .login-left p { max-width: 100%; }
+            .login-left .features { display: none; }
+            .login-right { padding: 25px 20px; }
+            .login-left .logo { margin: 0 auto 10px; }
+        }
+        @media (max-width: 480px) {
+            .login-right { padding: 18px 15px; }
+            .login-left { padding: 18px 15px; }
+            .login-left h1 { font-size: 1.2rem; }
+            .login-right .header-form h2 { font-size: 1.1rem; }
+            .login-left .logo { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="logo">ENSPY</div>
+            <h1>OAD–AEP <span>YAOUNDÉ</span></h1>
+            <p>Outil d'aide à la décision multicritère pour le choix du mode d'alimentation en eau potable</p>
+            <div class="features">
+                <div class="feature"><span class="icon">📊</span> Méthode AHP</div>
+                <div class="feature"><span class="icon">💧</span> 3 solutions comparées</div>
+                <div class="feature"><span class="icon">🗺️</span> Cartographie de Yaoundé</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="header-form">
+                <h2>📝 Inscription</h2>
+                <p>Créez votre compte en quelques secondes</p>
+            </div>
+
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <form method="POST" action="/inscription">
+                <div class="form-group">
+                    <label for="nom">👤 Nom <span class="required">*</span></label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">👤 Prénom <span class="required">*</span></label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="exemple@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">📱 Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="651234567">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔑 Mot de passe <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Minimum 6 caractères" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">✅ Confirmer le mot de passe <span class="required">*</span></label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmez votre mot de passe" required>
+                </div>
+
+                <button type="submit" class="btn-login">🎉 S'INSCRIRE</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Déjà inscrit ? <a href="/connexion">Se connecter</a></p>
+                <a href="/" style="display:inline-block; margin-top:10px;">⬅ Retour à l'accueil</a>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
